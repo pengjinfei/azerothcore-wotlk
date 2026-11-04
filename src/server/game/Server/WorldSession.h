@@ -1230,6 +1230,7 @@ public:                                                 // opcodes handlers
     void SetPacketLogging(bool state);
 
     std::unique_ptr<WorldPacket> NextQueuedPacket();
+    [[nodiscard]] bool HasQueuedPackets() const { return !_recvQueue.empty(); }
 
     [[nodiscard]] bool IsHeadless() const { return _headless; }
 
