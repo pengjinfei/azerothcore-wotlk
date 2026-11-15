@@ -732,6 +732,12 @@ struct brann_bronzebeard : public ScriptedAI
                 abedneum->AI()->Talk(SAY_ABEDNEUM_ONLINE);
 
             summons.DespawnAll();
+            // The heads stay for the lore talk but cast nothing more. With NullCreatureAI they never evade, so their
+            // glares kept the group in combat until the 580 s despawn and a dead member could not be resurrected.
+            // Not at the end itself: a glare still in flight then (about 1 s) hit after it and held the tank again.
+            for (Creature* head : { GetAbedneum(), GetMarnak(), GetKaddrak() })
+                if (head)
+                    head->CombatStop(true);
             me->GetMotionMaster()->MovePoint(POINT_TRIBUNAL_LORE, 917.253f, 351.925f, 203.69878f);
             instance->SetBossState(BOSS_TRIBUNAL_OF_AGES, DONE);
             me->CastSpell(me, SPELL_TRIBUNAL_CREDIT_MARKER, true);
