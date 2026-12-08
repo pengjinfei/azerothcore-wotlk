@@ -3371,11 +3371,15 @@ Instance.IgnoreRaid = 0
 
 #
 #    Instance.ResetTimeHour
-#        Description: Hour of the day when the global instance reset occurs.
+#        Description: Hour of the day, in UTC (not the server's local time), when the global
+#                     instance reset occurs.
 #        Range:       0-23
-#        Default:     4 - (04:00 AM)
+#        Default:     4 - (04:00 UTC)
+#                     20 - (04:00 Beijing time, UTC+8; this fork's setting)
+#        Note:        A changed hour applies to stored reset times only after instance_reset in
+#                     the characters db is cleaned with the server stopped.
 
-Instance.ResetTimeHour = 4
+Instance.ResetTimeHour = 20
 
 #
 #    Instance.ResetTimeRelativeTimestamp
