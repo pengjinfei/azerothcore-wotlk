@@ -1170,6 +1170,10 @@ class spell_pal_righteous_defense : public SpellScript
         //! target select will be executed in hitphase of effect 0
         //! so we must handle trigger spell also in hit phase (default execution in launch phase)
         //! see issue #3718
+        //! Not in the launch phase either: the trigger spell (31980) hits every enemy within 100 yd, through walls,
+        //! and puts the paladin on the threat list of each one already in combat, whoever it is fighting.
+        //! Effect 0 does the taunt.
+        OnEffectLaunch += SpellEffectFn(spell_pal_righteous_defense::HandleTriggerSpellLaunch, EFFECT_1, SPELL_EFFECT_TRIGGER_SPELL);
         OnEffectLaunchTarget += SpellEffectFn(spell_pal_righteous_defense::HandleTriggerSpellLaunch, EFFECT_1, SPELL_EFFECT_TRIGGER_SPELL);
         OnEffectHitTarget += SpellEffectFn(spell_pal_righteous_defense::HandleTriggerSpellHit, EFFECT_1, SPELL_EFFECT_TRIGGER_SPELL);
     }
