@@ -124,6 +124,8 @@ mmapsConfig:
     # All parameters defined globally are eligible for override.
     # Just specify the parameter name and new value in the override section.
     mapsOverrides:
+      "602": # Halls of Lightning: the terrain 3.1 yd under the slag pit floor (WMO, z 23.2) is not walkable
+        walkableHeight: 13
       "48": # Blackfathom Deeps
         cellSizeVertical: 0.5334 # ch*2 = 0.2667 * 2 ≈ 0.5334. Reduce the chance to have underground levels.
 
