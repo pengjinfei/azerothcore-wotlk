@@ -26,6 +26,12 @@ mmapsConfig:
     # Make Blades Edge Arena Ropes wider
     - "562 31,20 (6234.474121 256.563721 11.063726) (6230.162598 251.681976 11.199670) 2.1"
     - "562 31,20 (6242.273926 266.697540 11.090456) (6246.688965 272.064819 11.235604) 2.1"
+    # Gundrak: the two keystone bridges are gameobjects the altars raise, absent from the terrain. Without the
+    # links the Drakkari Rhino (guid 127207, path 1272070) never reaches the keystone and stops at the east edge.
+    # Regenerating 604 replaces the whole tile with today's mesh (3534 -> 14291 polygons, climb 1.6 -> 1.07 yd);
+    # to keep the installed mesh, append the links to the existing tile instead (addoffmesh.py, wow335 docs)
+    - "604 30,28 (1752.0 744.5 119.3) (1768.0 744.5 118.4) 2.5"
+    - "604 30,28 (1783.0 744.5 118.4) (1799.0 744.5 119.7) 2.5"
 
   meshSettings:
     # Here we have global config for recast navigation.

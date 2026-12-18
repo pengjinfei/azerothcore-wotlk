@@ -964,7 +964,8 @@ namespace MMAP
                 meshData.offMeshConnectionDirs.append(1);      // 1 - both direction, 0 - one sided
                 meshData.offMeshConnectionRads.append(size);   // agent radius equivalent
                 meshData.offMeshConnectionsAreas.append((unsigned char)0xFF);
-                meshData.offMeshConnectionsFlags.append((unsigned short)0xFF);
+                // NAV_GROUND, not every bit: a filter that excludes any terrain (bots: magma, slime, steep) refused 0xFF
+                meshData.offMeshConnectionsFlags.append((unsigned short)NAV_GROUND);
             }
         }
     }
