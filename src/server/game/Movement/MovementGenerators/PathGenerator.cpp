@@ -771,6 +771,21 @@ void PathGenerator::BuildPointPath(float const* startPoint, float const* endPoin
             _pointPathLimit);    // maximum number of points
     }
 
+    // The smooth path's 2D step can land on a polygon under the corridor (the water 2 yd below Azjol-Nerub's floor) and
+    // circle there until the buffer is full. The corridor itself is complete: take its corners, at every polygon border
+    // so the heights follow the floor. Reported as no path, a pack evaded in place and its tank could not walk to it
+    // either, 24 yd apart in plain sight (wfull741 realm 4).
+    if (!_useStraightPath && !_slopeCheck && dtStatusFailed(dtResult) && pointCount >= MAX_POINT_PATH_LENGTH &&
+        (_type & PATHFIND_NORMAL))
+    {
+        dtResult = _navMeshQuery->findStraightPath(startPoint, endPoint, _pathPolyRefs, _polyLength, pathPoints, nullptr,
+                                                   nullptr, (int*)&pointCount, _pointPathLimit,
+                                                   DT_STRAIGHTPATH_ALL_CROSSINGS);
+        // Cut off by a full buffer it stays no path: a short one is walked, straight to the end.
+        if (pointCount >= _pointPathLimit)
+            dtResult = DT_FAILURE;
+    }
+
     // Special case with start and end positions very close to each other. Across a polygon border too: the smooth path
     // starts and ends on the border, so a step of a few tenths of a yard collapses to one point and was reported as no
     // path, which flagged a boss with its tank in melee range unreachable (it evaded every hit and regenerated).
