@@ -227,6 +227,10 @@ public:
         void JustEngagedWith(Unit* /*who*/) override
         {
             DoAction(ACTION_START_ENCOUNTER);
+
+            // Landed: everyone is in this fight. A Mirror Image alone on his list left combat and sent him home.
+            if (_phase == PHASE_GROUND)
+                me->SetInCombatWithZone();
         }
 
         void DoAction(int32 param) override
