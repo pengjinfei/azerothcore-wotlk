@@ -26,6 +26,7 @@
 #include "Player.h"
 #include "WorldSession.h"
 
+#include <limits>
 #include <unordered_set>
 #include <vector>
 
@@ -792,8 +793,11 @@ void PathGenerator::BuildPointPath(float const* startPoint, float const* endPoin
     // Only for a complete corridor and within the smooth path's own end tolerance: a partial corridor towards a floor
     // overhead also ends beside the start, and as a two-point path it was the shortest candidate of a bot's height
     // search, picked the floor overhead and froze Ahn'kahet's leader below node 1122 (regress 2026-12-11).
-    bool const collapsedStep =
-        !(_type & PATHFIND_INCOMPLETE) && InRangeYZX(startPoint, endPoint, SMOOTH_PATH_SLOP, 1.0f);
+    // In water at any depth: an elemental 3 yd above the tank on Gundrak's pool floor got no path (hfull882 realm 4).
+    bool const collapsedStep = !(_type & PATHFIND_INCOMPLETE) &&
+        (InRangeYZX(startPoint, endPoint, SMOOTH_PATH_SLOP, 1.0f) ||
+         (InRangeYZX(startPoint, endPoint, SMOOTH_PATH_SLOP, std::numeric_limits<float>::max()) &&
+          IsSwimmableSegment(startPoint, endPoint)));
     if ((_polyLength == 1 || collapsedStep) && pointCount == 1 && !(dtResult & DT_SLOPE_TOO_STEEP))
     {
         // First point is start position, append end position

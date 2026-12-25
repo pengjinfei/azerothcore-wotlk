@@ -43,6 +43,15 @@ inline float GetChaseRange(Unit const* owner, Unit const* target)
     return hitboxSum;
 }
 
+// No path to a target it can already hit is no reason to evade: a swimming creature 3 yd above a player on the pool floor
+// kept hitting him while every attack on it missed (evade) and it healed to full every 10 s, until he drowned.
+static void MarkUnreachable(Creature* owner, Unit* target)
+{
+    // Without IsWithinMeleeRange's leeway for runners: once both stop the mark would be missing.
+    bool const inReach = owner->IsWithinRange(target, owner->GetMeleeRange(target)) && owner->IsWithinLOSInMap(target);
+    owner->SetCannotReachTarget(inReach ? ObjectGuid::Empty : target->GetGUID());
+}
+
 template<class T>
 bool ChaseMovementGenerator<T>::PositionOkay(T* owner, Unit* target, Optional<float> maxDistance, Optional<ChaseAngle> angle)
 {
@@ -174,7 +183,7 @@ bool ChaseMovementGenerator<T>::DispatchSplineToPosition(T* owner, float x, floa
         _fallbackPositioning = false;
         if (cOwner)
         {
-            cOwner->SetCannotReachTarget(GetTarget()->GetGUID());
+            MarkUnreachable(cOwner, GetTarget());
 
             if (cOwner->IsPet() || cOwner->IsControlledByPlayer())
                 cOwner->AttackStop();
